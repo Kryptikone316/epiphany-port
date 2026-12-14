@@ -40,6 +40,7 @@
 #include "sfx.h"
 #ifdef SF3500
 #include "sf3500_glue.h"
+#include "menu_list_pause.h"
 #endif
 
 
@@ -67,23 +68,29 @@ bool Game::main_loop()
 	
 	input->update();
 
+#ifdef SF3500
+	m_leave = false;
+	while(!m_leave && ((m_level->get_player().is_alive())||
+				(!input->get_fire())
+				))
+#else
 	while((m_level->get_player().is_alive())||
 				(!input->get_fire())
 				)
+#endif
 	{
 
 		if(input->get_pause())
 		{
 #ifdef SF3500
-			// Upstream waits for the pause flag to become set when it already is, so Pause only slowed
-			// the game down. Here the game stands still until the flag is cleared again.
-			SDL_Delay(200);
-			input->update();
-			while(input->get_pause())
+			// Start opens the pause menu (upstream's own pause only slowed the game down).
+			input->clear_pause();
+			pause_menu();
+			if(m_leave)
 			{
-				SDL_Delay(20);
-				input->update();
+				continue;
 			}
+			m_time.start();
 #else
 			SDL_Delay(200);
 			input->update();
@@ -154,8 +161,10 @@ bool Game::main_loop()
 	
 #ifdef SF3500
 	sf3500_set_in_game(0);
-#endif
+	exit_state=m_leave ? false : m_level->get_player().is_exited();
+#else
 	exit_state=m_level->get_player().is_exited();	
+#endif
 	
 	return exit_state;
 	
@@ -427,6 +436,12 @@ void Game::go()
 
 
 	Menu menu(m_max_num_of_levels,m_unsolved_level);
+	
+#ifdef SF3500
+	m_menu = &menu;
+	m_restart = false;
+	m_leave = false;
+#endif
 
 	Music_Manager::instance()->play(MUS_MENU);
 	
@@ -458,12 +473,24 @@ void Game::go()
   			  	
 			bool result=main_loop();
   	
+#ifdef SF3500
+			if(!m_leave)
+#endif
 			SDL_Delay(500);
     	 	
 			//APOI: Might add some Hiscores here...
 
 			delete m_level;
   		
+#ifdef SF3500
+			if(m_restart)
+			{
+				// "Restart Level" in the pause menu: the same level again
+				m_restart = false;
+				play=Menu::MENU_EPIPHANY_START;
+			}
+			else
+#endif
 			switch(result)
 			{
 			case false:
@@ -738,3 +765,31 @@ Game* Game::instance()
 }
 
 
+
+#ifdef SF3500
+// The pause menu (Start during a level). The game stands still while it is open.
+void Game::pause_menu()
+{
+	Menu_List_Pause list;
+	Epiconfig* config = Epiconfig::instance();
+
+	sf3500_set_in_game(0);	// the buttons work as in the other menus
+	m_menu->render_menu_list(&list, config->get_screen_size_y()/2-80, config->get_screen_size_x()/3, config->get_screen_size_y()/12);
+	sf3500_set_in_game(1);
+
+	switch(list.get_return_action())
+	{
+		case Menu_List_Pause::MENU_RESTART:
+			m_restart = true;
+			m_leave = true;
+			break;
+		case Menu_List_Pause::MENU_EXIT:
+			m_leave = true;
+			break;
+		default:
+			break;
+	}
+
+	Input::instance()->reset_states();
+}
+#endif

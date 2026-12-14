@@ -16,7 +16,7 @@ Original game: https://sourceforge.net/projects/epiphany/
 - Source changes are marked `#ifdef SF3500`, apart from two bug fixes that also apply to other
   systems: the Level / volume menu labels returned a pointer into a string that was already
   freed (the label came out as garbage), and the in-game time string leaked a few bytes per frame.
-- Pause really pauses (upstream only slowed the game down).
+- Start opens a pause menu (Resume, the two volumes, Restart Level, Exit to Main Menu; `src/menu_list_pause.*`). Upstream's pause key only slowed the game down.
 - Everything else, including all levels, graphics and sounds, is the upstream 0.7.0 release.
 
 ## Libraries and credits

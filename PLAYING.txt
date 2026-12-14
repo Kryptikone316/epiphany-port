@@ -14,7 +14,8 @@ In a level
   D-pad          walk and dig
   A, B, X or Y   snap: eat or dig the square next to you without moving
                  (also "continue" after a death)
-  Start          pause / resume
+  Start          pause menu: Resume, Sound Volume, Music Volume (Left / Right),
+                 Restart Level, Exit to Main Menu (B also resumes)
   Select         give the level up (tap) - you come back to the menu
 Anywhere
   Select + Start leave the game (the settings and the last level reached are saved)

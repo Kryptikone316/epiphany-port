@@ -44,6 +44,7 @@ public:
     bool get_die(){return m_die;}
     bool get_fire(){return m_fire;}
     bool get_pause(){return m_pause;}
+    void clear_pause(){m_pause=false;}
     bool get_enter(){return m_enter;}
     void update();
     void init();

@@ -58,6 +58,13 @@ private:
 	char m_ini_path[255];
 	
 	Uint32 m_frame_skip;
+	
+	// SF3500: set by the pause menu
+	Menu* m_menu;
+	bool m_leave;
+	bool m_restart;
+	
+	void pause_menu();
 
 	
 	Uint32 find_levels_in_dir();

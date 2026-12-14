@@ -51,6 +51,9 @@ public:
 	
 	virtual void action_press() = 0;
 	
+	// SF3500: the B button; only the pause menu does anything with it
+	virtual void action_cancel(){}
+	
 	virtual const char* get_menu_entry_string(Uint32 entry) = 0;
 	
 	virtual Uint32 get_list_size() = 0;

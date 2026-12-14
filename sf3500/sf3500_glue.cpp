@@ -366,7 +366,21 @@ static bool g_hw = false;
 static bool g_inited = false;
 static int g_in_game = 0;
 
-void sf3500_set_in_game(int in_game) { g_in_game = in_game; }
+static unsigned read_pad(void);
+static int g_hold[8];
+static volatile unsigned g_latch = 0;
+static unsigned g_ignore = 0; /* buttons held (or just tapped) when the screen changed: dead until let go */
+
+/* A button that was already down when the screen changed (Start that opened the pause menu, A that
+ * started a level) must not act again on the new screen. */
+void sf3500_set_in_game(int in_game)
+{
+    if (in_game != g_in_game) {
+        g_ignore = read_pad() | g_latch;
+        memset(g_hold, 0, sizeof(g_hold)); /* a press stretched over the switch must not carry into the new screen */
+    }
+    g_in_game = in_game;
+}
 
 #ifdef EPIPHANY_TESTHOOKS
 #include <utility>
@@ -443,7 +457,6 @@ int sf3500_flip(SDL_Surface *s)
 /* The game polls once a frame (a menu: ten times a second) while the pad is refreshed by the
  * system fifty times a second. A thread ORs every sample into a latch, so a tap that begins and
  * ends between two polls is still delivered as a key that is down for one whole poll. */
-static volatile unsigned g_latch = 0;
 static volatile int g_thread_run = 0;
 static pthread_t g_thread;
 
@@ -461,18 +474,21 @@ enum {
     K_UP, K_DOWN, K_LEFT, K_RIGHT, K_RETURN, K_SPACE, K_P, K_ESCAPE, K_COUNT
 };
 
+static_assert(K_COUNT <= 8, "g_hold is sized for eight keys");
 static const SDLKey g_sym[K_COUNT] = {
     SDLK_UP, SDLK_DOWN, SDLK_LEFT, SDLK_RIGHT, SDLK_RETURN, SDLK_SPACE, SDLK_p, SDLK_ESCAPE
 };
 
 static bool g_key_down[K_COUNT];
-static long long g_pulse_start[K_COUNT], g_pulse_next[K_COUNT];
+static long long g_pulse_start[K_COUNT], g_pulse_next[K_COUNT], g_pulse_last[K_COUNT];
 static bool g_sel_held = false;     /* Select is down and nothing else has claimed it yet */
 static bool g_esc_tap = false;      /* send one Escape press (a Select tap in a level) */
-static int g_hold[K_COUNT];
 
 static void push_key(SDLKey sym, bool down)
 {
+    static int keylog = -1;
+    if (keylog < 0) keylog = getenv("EPIPHANY_KEYLOG") ? 1 : 0;
+    if (keylog) fprintf(stderr, "key %d %s in_game=%d t=%lld\n", (int)sym, down ? "down" : "up", g_in_game, now_ms());
     SDL_Event ev;
     memset(&ev, 0, sizeof(ev));
     ev.type = down ? SDL_KEYDOWN : SDL_KEYUP;
@@ -492,6 +508,9 @@ void sf3500_pad_update(void)
     if (!g_inited) return;
     unsigned cur = read_pad();
     unsigned eff = cur | __sync_fetch_and_and(&g_latch, 0);
+    unsigned dead = g_ignore;
+    g_ignore &= cur;
+    eff &= ~dead;
 
     bool sel = (eff & (1u << JK_SELECT)) != 0;
     bool start = (eff & (1u << JK_START)) != 0;
@@ -546,11 +565,15 @@ void sf3500_pad_update(void)
                 if (!held) g_pulse_start[k] = 0;
             } else if (held) {
                 if (!g_pulse_start[k]) {
-                    g_pulse_start[k] = t;
-                    g_pulse_next[k] = t + 400;
-                    want[k] = true;
+                    if (t - g_pulse_last[k] >= 180) { /* a second press this soon is contact bounce */
+                        g_pulse_start[k] = t;
+                        g_pulse_next[k] = t + 600;
+                        g_pulse_last[k] = t;
+                        want[k] = true;
+                    }
                 } else if (k != K_RETURN && t >= g_pulse_next[k]) {
-                    g_pulse_next[k] = t + 200;
+                    g_pulse_next[k] = t + 250;
+                    g_pulse_last[k] = t;
                     want[k] = true;
                 }
             } else {

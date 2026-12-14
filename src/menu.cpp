@@ -276,6 +276,12 @@ void Menu::render_menu_list(Menu_List* menu_list, Sint32 menu_top_point, Sint32 
 		{
 			menu_list->action_press();
 		}
+#ifdef SF3500
+		if(input->get_die())
+		{
+			menu_list->action_cancel();
+		}
+#endif
 		
 		
 		
