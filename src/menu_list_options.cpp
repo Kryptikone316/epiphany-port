@@ -19,6 +19,9 @@
 #include "menu_entry.h"
 #include "menu_entry_simple.h"
 #include "menu_entry_ranged.h"
+#ifdef SF3500
+#include "menu_entry_season.h"
+#endif
 #include "sfx.h"
 #include "music_manager.h"
 #include <vector>
@@ -37,6 +40,10 @@ Menu_List_Options::Menu_List_Options()
 	
 	//TODO insert music volume control
 	m_entries_list.push_back(new Menu_Entry_Ranged(0, Music_Manager::instance()->get_max_volume(), "Music Volume: ", Music_Manager::instance()->get_volume()));
+	
+#ifdef SF3500
+	m_entries_list.push_back(new Menu_Entry_Season(Epiconfig::instance()->get_theme()));
+#endif
 	
 	m_entries_list.push_back(new Menu_Entry_Simple("Back"));
 	
@@ -60,18 +67,20 @@ void Menu_List_Options::action_press()
 {
 	m_entries_list[m_selected]->action_press();
 	
-	switch(m_selected)
+	// the last entry is Back (SF3500: the Season row sits before it)
+	if(m_selected == m_entries_list.size()-1)
 	{
-		case 2:
-			m_return_action = MENU_OK;
-			Sample_Manager::instance()->set_volume(m_entries_list[0]->get_value());
-			Music_Manager::instance()->set_volume(m_entries_list[1]->get_value());
-			break;
-		default:
-			m_return_action = MENU_NONE;
+		m_return_action = MENU_OK;
+		Sample_Manager::instance()->set_volume(m_entries_list[0]->get_value());
+		Music_Manager::instance()->set_volume(m_entries_list[1]->get_value());
+	}
+	else
+	{
+		m_return_action = MENU_NONE;
 	}
 	
 }
+
 
 
 

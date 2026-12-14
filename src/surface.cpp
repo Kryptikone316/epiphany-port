@@ -69,6 +69,15 @@ void Surface::put_screen(Sint32 x, Sint32 y, Uint32 size_x, Uint32 size_y, int f
 	
 }
 
+void Surface::take(Surface& other)
+{
+	SDL_FreeSurface(m_surface);
+	m_surface = other.m_surface;
+	m_frame_size_x = other.m_frame_size_x;
+	m_frame_size_y = other.m_frame_size_y;
+	other.m_surface = 0;
+}
+
 Surface::~Surface()
 {
 	SDL_FreeSurface(m_surface);

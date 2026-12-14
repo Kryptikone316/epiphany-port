@@ -172,7 +172,7 @@ Surface* Surface_Manager::create_surface(Surface_Manager::Surface_Type type)
 		assert(!"Trying to access a missing surface.");
 	}
 	
-	SDL_Surface* temp = SDL_LoadBMP(surface_path.c_str());
+	SDL_Surface* temp = SDL_LoadBMP(Resource_Factory::instance()->themed_path(surface_path).c_str());
 	
 	//SDL_Surface* temp2 = SDL_DisplayFormat(temp);
 	
@@ -194,6 +194,19 @@ Surface* Surface_Manager::create_surface(Surface_Manager::Surface_Type type)
 
 
 
+
+void Surface_Manager::reload()
+{
+	for(Uint32 h=0; h<m_surfaces.size(); h++)
+	{
+		if(m_surfaces[h]!=NULL)
+		{
+			Surface* fresh = this->create_surface((Surface_Type)h);
+			m_surfaces[h]->take(*fresh);
+			delete fresh;
+		}
+	}
+}
 
 void Surface_Manager::init()
 {

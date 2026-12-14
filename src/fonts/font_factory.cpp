@@ -44,7 +44,7 @@ Font* Font_Factory::create_font(Font_Type type)
 			assert(!"Error: Selected non-existing font type.");
 	}
 	DEBOUT("Loading font: "<<m_res_factory<<"...\n");
-	SDL_Surface* temp = SDL_LoadBMP(m_res_factory.c_str());
+	SDL_Surface* temp = SDL_LoadBMP(Resource_Factory::instance()->themed_path(m_res_factory).c_str());
 	SDL_Surface* temp2 = SDL_DisplayFormat(temp);
 	
 	if(temp2!=NULL)

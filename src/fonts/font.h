@@ -30,7 +30,9 @@ public:
 	Font(): m_initialized(false){};
 	~Font(){deinit();};
 	void init(SFont_Font* font);
-    void deinit(){if(m_initialized==true) SFont_FreeFont(m_font);};
+    void deinit(){if(m_initialized==true) SFont_FreeFont(m_font); m_initialized=false;};
+    // SF3500 port: becomes the other font (which is left empty); users keep pointing at this object
+    void take(Font& other){deinit(); m_font=other.m_font; m_initialized=other.m_initialized; other.m_initialized=false;};
     void write(Sint32 x, Sint32 y, const char* text);
     void write_center(Sint32 y, const char* text);
 };

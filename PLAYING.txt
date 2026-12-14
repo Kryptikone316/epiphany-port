@@ -20,7 +20,10 @@ In a level
 Anywhere
   Select + Start leave the game (the settings and the last level reached are saved)
 
-The game saves the highest level you have unlocked and the two volumes by itself (file
+In the options menu (Options in the main menu) Season changes the look of the game: Spring (the original),
+Summer, Autumn or Winter. It is only a different set of pictures; the game itself does not change.
+
+The game saves the highest level you have unlocked and the two volumes and the season by itself (file
 .epiphany in this folder). Delete that file to start from level 0.
 
 Credits

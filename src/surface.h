@@ -43,6 +43,9 @@ public:
 	
 	void init(SDL_Surface* surface, Uint32 frame_size_x, Uint32 frame_size_y);
 	
+	// SF3500 port: becomes the other surface (which is left empty); sprites keep pointing at this object
+	void take(Surface& other);
+	
 	~Surface();
 	
 };

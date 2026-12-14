@@ -45,6 +45,10 @@ public:
 	
 	std::string get_resource_path(){return m_resource_path;};
 	
+	// SF3500 port: "<data>/gfx/x.bmp" -> "<data>/themes/<season>/gfx/x.bmp" when the current season
+	// (Epiconfig theme) has its own version of that file, else the path unchanged (Spring is data/gfx).
+	std::string themed_path(const std::string& path);
+	
 	
 	
 	// begin Singleton stuff

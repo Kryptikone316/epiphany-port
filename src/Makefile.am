@@ -13,7 +13,7 @@ epiphany_game_SOURCES = sfx.cpp main.cpp level.cpp sample.cpp entity.cpp \
          entities/entity_steel.cpp  entities/entity_grass.cpp  entities/entity_exit.cpp  entities/entity_key.cpp \
 	screen.cpp sprite.cpp menu.cpp game.cpp surface_manager.cpp input.cpp fonts/font.cpp \
 	fonts/font_factory.cpp fonts/font_manager.cpp surface.cpp resource_factory.cpp \
-	menu_entry_ranged.cpp menu_list_epiphany.cpp menu_list_options.cpp menu_list_pause.cpp \
+	menu_entry_ranged.cpp menu_list_epiphany.cpp menu_list_options.cpp menu_list_pause.cpp menu_entry_season.cpp \
 	tinyxml/tinystr.cpp tinyxml/tinyxmlerror.cpp tinyxml/tinyxmlparser.cpp \
 	tinyxml/tinyxml.cpp menu_entry_bool.cpp music_manager.cpp xml_configuration.cpp \
 	commandline_configuration.cpp
@@ -35,6 +35,6 @@ noinst_HEADERS = entity_type.h emdlparser.h levelmap.h \
 	entities/entity_gem.h entities/entity_emerald.h entities/entity_tomato.h \
 	resource_factory.h sprite.h epimap.h entity.h \
 	menu_entry.h menu_entry_simple.h menu_entry_ranged.h menu_list.h \
-	menu_list_epiphany.h menu_list_options.h menu_list_pause.h tinyxml/tinystr.h \
+	menu_list_epiphany.h menu_list_options.h menu_list_pause.h menu_entry_season.h tinyxml/tinystr.h \
 	tinyxml/tinyxml.h menu_entry_bool.h music_manager.h abstract_configuration.h \
 	xml_configuration.h commandline_configuration.h

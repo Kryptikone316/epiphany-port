@@ -50,6 +50,8 @@ void Epiconfig::set_default_values()
 	
 	m_last_level = 0;
 	
+	m_theme = 0;
+	
 	refresh_game_window_parameters();
 	
 	
@@ -222,6 +224,12 @@ void Epiconfig::read_values_from_file(char* filename)
 			DEBWARN("Setting sound volume to: "<<m_volume_sound<<"\n");
 		}
 
+		TiXmlText* theme = docHandle.FirstChild("config").FirstChild("theme").FirstChild().Text();
+		if(theme)
+		{
+			set_theme(atoi(theme->Value()));
+		}
+
 		TiXmlText* music_volume = docHandle.FirstChild("config").FirstChild("music_volume").FirstChild().Text();
 		if(music_volume)
 		{
@@ -277,6 +285,9 @@ void Epiconfig::save_values_to_file(char* filename)
 	TiXmlElement * e_music_volume = new TiXmlElement( "music_volume" );
 	e_config->LinkEndChild( e_music_volume );
 	
+	TiXmlElement * e_theme = new TiXmlElement( "theme" );
+	e_config->LinkEndChild( e_theme );
+	
 	char* text_screen_size_x = new char[10];
 	
 	char* text_screen_size_y = new char[10];
@@ -310,6 +321,12 @@ void Epiconfig::save_values_to_file(char* filename)
 	e_sound_volume->LinkEndChild( new TiXmlText( text_sound_volume ) );
 	
 	e_music_volume->LinkEndChild( new TiXmlText( text_music_volume ) );
+	
+	char text_theme[10];
+	
+	sprintf(text_theme, "%d", m_theme);
+	
+	e_theme->LinkEndChild( new TiXmlText( text_theme ) );
 	
 	doc.SaveFile( filename );
 	
@@ -370,3 +387,16 @@ Epiconfig* Epiconfig::instance()
 }
 
 //end Singleton stuff
+
+
+const char* Epiconfig::theme_dir(Uint32 theme)
+{
+	static const char* const dirs[THEME_COUNT] = { "spring", "summer", "autumn", "winter" };
+	return dirs[theme < THEME_COUNT ? theme : 0];
+}
+
+const char* Epiconfig::theme_title(Uint32 theme)
+{
+	static const char* const titles[THEME_COUNT] = { "Spring", "Summer", "Autumn", "Winter" };
+	return titles[theme < THEME_COUNT ? theme : 0];
+}

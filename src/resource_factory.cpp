@@ -69,6 +69,24 @@ void Resource_Factory::init()
 	DEBOUT("Using "<<m_resource_path<<"/epiphany.scr"<<" as resource script.\n");
 }
 
+std::string Resource_Factory::themed_path(const std::string& path)
+{
+	Uint32 theme = Epiconfig::instance()->get_theme();
+	std::string prefix = m_resource_path + "/gfx/";
+	if(theme == 0 || path.compare(0, prefix.size(), prefix) != 0)
+	{
+		return path;
+	}
+	std::string themed = m_resource_path + "/themes/" + Epiconfig::theme_dir(theme) + "/gfx/" + path.substr(prefix.size());
+	FILE* f = fopen(themed.c_str(), "rb");
+	if(f == NULL)
+	{
+		return path;
+	}
+	fclose(f);
+	return themed;
+}
+
 void Resource_Factory::deinit()
 {
 	

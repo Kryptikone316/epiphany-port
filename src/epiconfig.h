@@ -47,8 +47,23 @@ private:
 	Uint32 m_volume_music;
 	
 	Uint32 m_last_level;
+	
+	// SF3500 port: the look of the game (0 Spring = the original artwork, 1 Summer, 2 Autumn, 3 Winter)
+	Uint32 m_theme;
 
 public:
+
+	enum { THEME_COUNT = 4 };
+	
+	Uint32 get_theme(){return m_theme;}
+	
+	void set_theme(Uint32 theme){m_theme = (theme < THEME_COUNT) ? theme : 0;}
+	
+	// "spring", "summer", ...: the folder name under data/themes; "Spring", ... for display
+	static const char* theme_dir(Uint32 theme);
+	
+	static const char* theme_title(Uint32 theme);
+
 
 	void set_default_values();
 

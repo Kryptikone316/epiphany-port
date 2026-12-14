@@ -27,6 +27,17 @@ void Font_Manager::init()
 	add_font(Font_Factory::instance()->create_font(Font_Factory::TIME_FONT));
 }
 
+void Font_Manager::reload()
+{
+	static const Font_Factory::Font_Type types[] = { Font_Factory::MENU_FONT, Font_Factory::GAME_FONT, Font_Factory::CREDITS_FONT, Font_Factory::TIME_FONT };
+	for(Uint32 i=0; i<m_fonts.size() && i<4; i++)
+	{
+		Font* fresh = Font_Factory::instance()->create_font(types[i]);
+		m_fonts[i]->take(*fresh);
+		delete fresh;
+	}
+}
+
 Font_Handle Font_Manager::add_font(Font* font)
 {
 	Font_Handle f_handle = m_fonts.size();

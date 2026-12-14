@@ -84,6 +84,9 @@ public:
 
     // this should free all surfaces
     void deinit();
+    
+    // SF3500 port: loads every surface again (after the season changed), in place
+    void reload();
 
 
     // begin Singleton stuff

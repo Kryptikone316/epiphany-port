@@ -38,6 +38,9 @@ public:
 	Font* get_font(Font_Handle);
 	
 	void deinit();
+	
+	// SF3500 port: loads every font again (after the season changed), in place
+	void reload();
 
 // begin Singleton stuff
 
