@@ -31,7 +31,10 @@ void Menu_Entry_Ranged::set_current_value(Uint32 current_value)
 	
 const char* Menu_Entry_Ranged::get_string()
 {
-	std::string result(m_string);
+	// SF3500: upstream returned c_str() of a local string, which is freed on return and read
+	// afterwards (the label came out as garbage). A static buffer outlives the call.
+	static std::string result;
+	result = m_string;
 	char value_string[255];
 	sprintf(value_string, "%d", m_current_value);
 	result+= value_string;

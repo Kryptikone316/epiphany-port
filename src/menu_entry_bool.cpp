@@ -27,10 +27,9 @@ void Menu_Entry_Bool::action_press()
 
 const char* Menu_Entry_Bool::get_string()
 {
-	if(m_current_value == 0)
-	{
-		return (m_string+std::string(" Off")).c_str();
-	}
-	
-	return (m_string+std::string(" On")).c_str();
+	// SF3500: upstream returned c_str() of a temporary (read after it was freed); a static buffer
+	// outlives the call.
+	static std::string result;
+	result = m_string + std::string(m_current_value == 0 ? " Off" : " On");
+	return result.c_str();
 }

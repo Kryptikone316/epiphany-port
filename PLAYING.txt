@@ -1,0 +1,30 @@
+Epiphany (Datafrog SF3500)
+==========================
+
+A Boulder Dash style game: dig through the earth, collect the gems, dodge the falling
+boulders and the bombs, and reach the exit. 23 levels; each one has a minimum score to
+reach and a time limit. Doors need the key of their colour.
+
+Controls
+--------
+In the menus
+  D-pad          move / change a value (Level, volumes)
+  A or Start     select
+In a level
+  D-pad          walk and dig
+  A, B, X or Y   snap: eat or dig the square next to you without moving
+                 (also "continue" after a death)
+  Start          pause / resume
+  Select         give the level up (tap) - you come back to the menu
+Anywhere
+  Select + Start leave the game (the settings and the last level reached are saved)
+
+The game saves the highest level you have unlocked and the two volumes by itself (file
+.epiphany in this folder). Delete that file to start from level 0.
+
+Credits
+-------
+Epiphany 0.7.0 by Giuseppe D'Aqui' and Giuseppe Martino (code, levels, graphics, music),
+Antonio Malara (graphics). Released under the GNU General Public License, version 2 or
+(at your option) any later version. See NOTICE.md and the licenses folder.
+Original game: https://sourceforge.net/projects/epiphany/

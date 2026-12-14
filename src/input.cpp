@@ -18,6 +18,9 @@
 #include "dephine.h"
 #include <SDL/SDL.h>
 #include "input.h"
+#ifdef SF3500
+#include "sf3500_glue.h"
+#endif
 
 
 
@@ -80,6 +83,9 @@ void Input::init()
 void Input::update()
 {
     SDL_Event event;
+#ifdef SF3500
+    sf3500_pad_update();
+#endif
     while(SDL_PollEvent(&event))
     {
 	switch( event.type )

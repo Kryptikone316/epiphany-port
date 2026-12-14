@@ -38,6 +38,9 @@
 #include <cassert>
 
 #include "sfx.h"
+#ifdef SF3500
+#include "sf3500_glue.h"
+#endif
 
 
 
@@ -45,6 +48,10 @@ bool Game::main_loop()
 {
 	
 	Music_Manager::instance()->play(MUS_GAME);
+	
+#ifdef SF3500
+	sf3500_set_in_game(1);
+#endif
 	
 	Uint32 current_frame_time=0;
 	
@@ -67,12 +74,24 @@ bool Game::main_loop()
 
 		if(input->get_pause())
 		{
+#ifdef SF3500
+			// Upstream waits for the pause flag to become set when it already is, so Pause only slowed
+			// the game down. Here the game stands still until the flag is cleared again.
+			SDL_Delay(200);
+			input->update();
+			while(input->get_pause())
+			{
+				SDL_Delay(20);
+				input->update();
+			}
+#else
 			SDL_Delay(200);
 			input->update();
 			while(!input->get_pause())
 			{
 				input->update();
 			}
+#endif
 		}
 		
 		if(m_level->get_player().is_alive())
@@ -133,6 +152,9 @@ bool Game::main_loop()
 		input->update();
 	}
 	
+#ifdef SF3500
+	sf3500_set_in_game(0);
+#endif
 	exit_state=m_level->get_player().is_exited();	
 	
 	return exit_state;
@@ -362,7 +384,13 @@ void Game::draw_score()
 	
 	if(!m_level->get_player().is_alive())
 	{
-		game_font->write(380,real_game_size_y+5, "Press Space");
+		game_font->write(380,real_game_size_y+5, 
+#ifdef SF3500
+		"Press A"
+#else
+		"Press Space"
+#endif
+);
 	}
 	
 	Surface_Manager* surf_man = Surface_Manager::instance();

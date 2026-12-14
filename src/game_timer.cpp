@@ -70,7 +70,7 @@ void Game_Timer::start()
 
 const char* Game_Timer::get_time_string()
 {
-	char*  time_string = new char[6];
+	static char time_string[8];
 	
 	Sint32 minutes=m_total_time/60;
 	

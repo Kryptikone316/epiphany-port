@@ -19,6 +19,9 @@
 #include "screen.h"
 #include "sprite.h"
 #include "entity.h"
+#ifdef SF3500
+#include "sf3500_glue.h"
+#endif
 
 
 
@@ -46,7 +49,12 @@ void Screen::init(Uint32 resolution_x, Uint32 resolution_y, Uint32 level_size_x,
 	m_screen_size_x=level_size_x*m_cell_size;
 	m_screen_size_y=level_size_y*m_cell_size;
 	
+#ifdef SF3500
+	// A plain 16-bit (RGB565) software surface: sf3500_flip() hands it to the display driver.
+	m_screen = SDL_SetVideoMode(resolution_x, resolution_y, 16, SDL_SWSURFACE);
+#else
 	m_screen = SDL_SetVideoMode(resolution_x, resolution_y, 0, SDL_HWSURFACE|SDL_DOUBLEBUF);
+#endif
 	if(m_screen == NULL)
 	{
 		printf("Unable to set %d x %d video mode: %s\n", resolution_x, resolution_y, SDL_GetError());
@@ -130,7 +138,11 @@ void Screen::clear()
 
 void Screen::flip_display()
 {
+#ifdef SF3500
+	sf3500_flip(m_screen);
+#else
 	SDL_Flip(m_screen);
+#endif
 }
 
 void Screen::fill_rect(Sint32 x, Sint32 y, Uint32 size_x, Uint32 size_y, Uint8 r, Uint8 g, Uint8 b)

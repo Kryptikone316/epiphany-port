@@ -30,6 +30,11 @@
 
 #include "commandline_configuration.h"
 
+#ifdef SF3500
+#include <cstdlib>
+#include "sf3500_glue.h"
+#endif
+
 
 
 	const char* get_title()
@@ -42,9 +47,16 @@
 	void init_modules()
 	{
 	
+#ifdef SF3500
+		// No SDL audio device on this handheld: video and timers only, sound goes through the
+		// glue's own mixer (see Mix_OpenAudio).
+		sf3500_init();
+		SDL_Init ( SDL_INIT_VIDEO | SDL_INIT_TIMER );
+#else
 		SDL_Init ( SDL_INIT_VIDEO | SDL_INIT_AUDIO | SDL_INIT_TIMER );
 		
 		SDL_Delay(1000);
+#endif
 
 		Input::instance()->init();
 		
@@ -165,3 +177,14 @@
 	
 	
 
+
+#ifdef SF3500
+// Select + Start: keep the settings (volumes, last level) and leave from wherever the game is.
+void sf3500_game_exit()
+{
+	Epiconfig::instance()->set_volume_sound(Sample_Manager::instance()->get_volume());
+	Epiconfig::instance()->set_volume_music(Music_Manager::instance()->get_volume());
+	delete Game::instance();	// its destructor saves the settings file
+	exit(0);	// sf3500_shutdown() runs from atexit
+}
+#endif
