@@ -9,8 +9,8 @@ Options > Season switches the look between Classic (the original), Spring, Summe
 This is a port to the SF3500 (MIPS32r2, SDL 1.2, no SDL audio device). See `NOTICE.md` for what changed and
 `PLAYING.txt` for the controls.
 
-- The first commit is the untouched upstream 0.7.0 release; the second is the port, so
-  `git diff <first> <second>` shows every change. Port changes in the game sources are marked `#ifdef SF3500`.
+- The first commit is the untouched upstream 0.7.0 release; the later ones are the port, so
+  `git diff <first> HEAD` shows every change. Port changes in the game sources are marked `#ifdef SF3500`.
 - `tools/make_seasons.py` regenerates `data/themes/` (the four seasons; Classic is the original) from the original bitmaps.
 - `sf3500/` holds the device glue (display, gamepad, software mixer; `sf3500_glue.cpp` is new, the rest is shared
   with the other SF3500 ports) and a stand-in `SDL/SDL_mixer.h`.

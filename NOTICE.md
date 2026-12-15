@@ -19,6 +19,7 @@ Original game: https://sourceforge.net/projects/epiphany/
 - Start opens a pause menu (Resume, the two volumes, Restart Level, Exit to Main Menu; `src/menu_list_pause.*`). Upstream's pause key only slowed the game down.
 - Options > Season: five looks for the game (Classic is the original artwork; Spring, Summer, Autumn and Winter are cleaner, flat-colour versions of it made by `tools/make_seasons.py`, see `SEASONS.md`). The settings file gets a `<theme>` entry.
 - Options > Reset Game (asks twice): sets the unlocked level back to 0 and saves at once.
+- When the gems left on the map can no longer reach the score the exit needs (a falling boulder destroys a sapphire it lands on), the bar shows "Gem lost! Restart" (`Game::check_gems_lost`). The rule itself is unchanged.
 - Everything else, including all levels, sounds and music, is the upstream 0.7.0 release.
 
 ## Libraries and credits
@@ -32,5 +33,5 @@ Original game: https://sourceforge.net/projects/epiphany/
 
 ## Source
 
-This repository is the source of the build: the first commit is the upstream 0.7.0 release, the second is the
-port, so `git diff` between them lists every change. The packaged port also carries a tarball of it in `licenses/`.
+This repository is the source of the build: the first commit is the upstream 0.7.0 release and the later ones are
+the port, so `git diff` from the first commit lists every change. The packaged port also carries a tarball of it in `licenses/`.

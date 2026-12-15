@@ -8,7 +8,6 @@ rm -f /mnt/sdcard/cubegm/port_error.txt
 
 # The settings and the last level reached are kept in .epiphany in the port folder.
 export HOME="$PORT_DIR"
-export EPIPHANY_KEYLOG=1   # key events with times go to log.txt (while the controls are being tuned)
 export LD_LIBRARY_PATH="$PORT_DIR:${LD_LIBRARY_PATH:-}"
 
 # The port's own output goes to log.txt in the port folder, ending with an exit code line,
