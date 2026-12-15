@@ -41,6 +41,7 @@
 #ifdef SF3500
 #include "sf3500_glue.h"
 #include "menu_list_pause.h"
+#include "entity_manager.h"
 #endif
 
 
@@ -70,6 +71,7 @@ bool Game::main_loop()
 
 #ifdef SF3500
 	m_leave = false;
+	m_gems_lost = false;
 	while(!m_leave && ((m_level->get_player().is_alive())||
 				(!input->get_fire())
 				))
@@ -127,6 +129,9 @@ bool Game::main_loop()
 		get_keys();
 		
 		move_all();
+#ifdef SF3500
+		check_gems_lost();
+#endif
 
 		Uint32 msec_per_frame=m_config->get_msec_per_frame();
 		
@@ -367,9 +372,18 @@ void Game::draw_score()
 
 	if(remaining>0)
 	{
+#ifdef SF3500
+		if(m_gems_lost && m_level->get_player().is_alive())
+		{
+			game_font->write(200,real_game_size_y+5, "Gem lost! Restart");
+		}
+		else
+#endif
+		{
 		sprintf(text,"%s","Remaining:   ");
 		sprintf(text,"%s%d", text, remaining);
 		game_font->write(200,real_game_size_y+5, text);
+		}
 
 	}
 	else
@@ -767,6 +781,36 @@ Game* Game::instance()
 
 
 #ifdef SF3500
+void Game::check_gems_lost()
+{
+	Sint32 left = 0;
+	Level* level = m_level;
+	for(Uint32 y=0; y<level->get_size_y(); y++)
+	{
+		for(Uint32 x=0; x<level->get_size_x(); x++)
+		{
+			Entity_Handle h = level->get_entity(x, y);
+			if(h == 0)
+			{
+				continue;
+			}
+			Entity_Type t = Entity_Manager::instance()->get_entity(h)->get_type();
+			if(t == EMERALD)
+			{
+				left += 1;
+			}
+			else if(t == SAPPHIRE)
+			{
+				left += 3;
+			}
+		}
+	}
+#ifdef EPIPHANY_TESTHOOKS
+	if(getenv("EPIPHANY_LOSTTEST")) left = 0;
+#endif
+	m_gems_lost = ((Sint32)level->get_player().get_score() + left) < (Sint32)level->get_min_score();
+}
+
 // The pause menu (Start during a level). The game stands still while it is open.
 void Game::pause_menu()
 {

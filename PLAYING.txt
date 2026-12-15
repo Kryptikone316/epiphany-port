@@ -23,6 +23,10 @@ Anywhere
 In the options menu (Options in the main menu) Season changes the look of the game: Classic (the original),
 Spring, Summer, Autumn or Winter. It is only a different set of pictures; the game itself does not change.
 
+Careful: a boulder that falls onto a sapphire destroys it (take the sapphire under a stack first, then the rest).
+If the gems left on the map can no longer reach the score the exit needs, the bar at the bottom shows
+"Gem lost! Restart"; open the pause menu with Start and choose Restart Level.
+
 The game saves the highest level you have unlocked and the two volumes and the season by itself (file
 .epiphany in this folder). Delete that file to start from level 0.
 

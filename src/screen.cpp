@@ -124,6 +124,15 @@ void Screen::set_window_center(Uint32 x, Uint32 y)
 		m_win_pos_y=0;
 	}
 
+#ifdef EPIPHANY_TESTHOOKS
+	if(getenv("EPIPHANY_CAM"))
+	{
+		int cx = 0, cy = 0;
+		sscanf(getenv("EPIPHANY_CAM"), "%d,%d", &cx, &cy);
+		m_win_pos_x = cx;
+		m_win_pos_y = cy;
+	}
+#endif
 //	if((x>(m_win_size_x/2))&&((x+(m_win_size_x/2))<m_screen_size_x))
 //		m_win_pos_x=(x-(m_win_size_x/2));
 		

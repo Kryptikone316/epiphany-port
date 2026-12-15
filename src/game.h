@@ -66,6 +66,11 @@ private:
 	
 	void pause_menu();
 
+	// SF3500: true when the gems still on the map can no longer reach the score the exit needs
+	// (a falling boulder destroys a sapphire it lands on, so a level can be spoiled).
+	bool m_gems_lost;
+	void check_gems_lost();
+
 	
 	Uint32 find_levels_in_dir();
 
