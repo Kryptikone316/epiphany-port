@@ -36,6 +36,9 @@ Menu_List_Options::Menu_List_Options()
 	
 	m_selected = 0;
 	
+	m_reset_armed = false;
+	m_reset_requested = false;
+	
 	m_entries_list.push_back(new Menu_Entry_Ranged(0, Sample_Manager::instance()->get_max_volume(), "Sound Volume: ", Sample_Manager::instance()->get_volume()));
 	
 	//TODO insert music volume control
@@ -43,6 +46,8 @@ Menu_List_Options::Menu_List_Options()
 	
 #ifdef SF3500
 	m_entries_list.push_back(new Menu_Entry_Season(Epiconfig::instance()->get_theme()));
+	
+	m_entries_list.push_back(new Menu_Entry_Simple("Reset Game"));
 #endif
 	
 	m_entries_list.push_back(new Menu_Entry_Simple("Back"));
@@ -63,8 +68,39 @@ Menu_List_Options::~Menu_List_Options()
 
 
 
+void Menu_List_Options::disarm_reset()
+{
+#ifdef SF3500
+	if(m_reset_armed)
+	{
+		m_reset_armed = false;
+		static_cast<Menu_Entry_Simple*>(m_entries_list[m_entries_list.size()-2])->set_string("Reset Game");
+	}
+#endif
+}
+
 void Menu_List_Options::action_press()
 {
+#ifdef SF3500
+	// "Reset Game" (the row before Back): the first press asks, the second one confirms
+	if(m_selected == m_entries_list.size()-2)
+	{
+		if(m_reset_armed)
+		{
+			m_reset_requested = true;
+			m_reset_armed = false;
+			static_cast<Menu_Entry_Simple*>(m_entries_list[m_selected])->set_string("Back to level 0 - done");
+		}
+		else
+		{
+			m_reset_armed = true;
+			static_cast<Menu_Entry_Simple*>(m_entries_list[m_selected])->set_string("Reset to level 0? Press A");
+		}
+		m_return_action = MENU_NONE;
+		return;
+	}
+	disarm_reset();
+#endif
 	m_entries_list[m_selected]->action_press();
 	
 	// the last entry is Back (SF3500: the Season row sits before it)
@@ -90,6 +126,7 @@ void Menu_List_Options::action_down()
 	
 	if(m_selected<m_entries_list.size()-1)
 	{
+		disarm_reset();
 
 		m_selected++;
 
@@ -105,6 +142,7 @@ void Menu_List_Options::action_up()
 	
 	if(m_selected>0)
 	{
+		disarm_reset();
 
 		m_selected--;
 
@@ -117,6 +155,7 @@ void Menu_List_Options::action_up()
 
 void Menu_List_Options::action_right()
 {
+	disarm_reset();
 	m_entries_list[m_selected]->action_right();
 }
 
@@ -125,6 +164,7 @@ void Menu_List_Options::action_right()
 
 void Menu_List_Options::action_left()
 {
+	disarm_reset();
 	m_entries_list[m_selected]->action_left();
 }
 

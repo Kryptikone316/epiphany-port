@@ -668,6 +668,15 @@ Game::~Game()
 	Epiconfig::instance()->save_values_to_file(m_ini_path);
 }
 
+#ifdef SF3500
+void Game::reset_progress()
+{
+	m_unsolved_level = 0;
+	Epiconfig::instance()->set_last_level(0);
+	Epiconfig::instance()->save_values_to_file(m_ini_path);
+}
+#endif
+
 void Game::save_last_level(Uint32 last_level)
 {
 	

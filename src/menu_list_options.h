@@ -30,6 +30,11 @@ private:
 	std::vector<Menu_Entry*> m_entries_list;
 	
 	Uint32 m_return_action;
+	
+	// SF3500: "Reset Game" asks twice; moving the cursor away cancels
+	bool m_reset_armed;
+	bool m_reset_requested;
+	void disarm_reset();
 
 public:
 	enum{
@@ -42,6 +47,9 @@ public:
 	~Menu_List_Options();
 	
 	Uint32 get_return_action();
+	
+	// true once the player has confirmed "Reset Game" (progress back to level 0)
+	bool get_reset_requested(){return m_reset_requested;}
 	
 	void action_left();
 	

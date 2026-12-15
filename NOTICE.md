@@ -18,6 +18,7 @@ Original game: https://sourceforge.net/projects/epiphany/
   freed (the label came out as garbage), and the in-game time string leaked a few bytes per frame.
 - Start opens a pause menu (Resume, the two volumes, Restart Level, Exit to Main Menu; `src/menu_list_pause.*`). Upstream's pause key only slowed the game down.
 - Options > Season: five looks for the game (Classic is the original artwork; Spring, Summer, Autumn and Winter are cleaner, flat-colour versions of it made by `tools/make_seasons.py`, see `SEASONS.md`). The settings file gets a `<theme>` entry.
+- Options > Reset Game (asks twice): sets the unlocked level back to 0 and saves at once.
 - Everything else, including all levels, sounds and music, is the upstream 0.7.0 release.
 
 ## Libraries and credits

@@ -66,6 +66,11 @@ private:
 	
 	void pause_menu();
 
+public:
+	// SF3500: Options > Reset Game; forgets the unlocked levels and saves at once
+	void reset_progress();
+private:
+
 	// SF3500: true when the gems still on the map can no longer reach the score the exit needs
 	// (a falling boulder destroys a sapphire it lands on, so a level can be spoiled).
 	bool m_gems_lost;

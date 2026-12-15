@@ -22,6 +22,8 @@ Anywhere
 
 In the options menu (Options in the main menu) Season changes the look of the game: Classic (the original),
 Spring, Summer, Autumn or Winter. It is only a different set of pictures; the game itself does not change.
+Reset Game (in the same menu) sends you back to level 0: press A on it, then A again to confirm (moving the
+cursor away cancels). Volumes and season are kept.
 
 Careful: a boulder that falls onto a sapphire destroys it (take the sapphire under a stack first, then the rest).
 If the gems left on the map can no longer reach the score the exit needs, the bar at the bottom shows

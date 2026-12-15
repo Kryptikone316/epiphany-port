@@ -162,6 +162,9 @@ Sint32 Menu::go()
 	DEBOUT("Menu selected: "<<m_menu_list->get_selected()<<"\n");
 
 	Uint32 return_action;
+#ifdef SF3500
+	bool reset_requested = false;
+#endif
 	
 	switch(m_menu_list->get_return_action())
 	{
@@ -173,6 +176,9 @@ Sint32 Menu::go()
 			return_action = MENU_EPIPHANY_NONE;
 			Menu_List_Options menu_options;
 			render_menu_list(&menu_options, config->get_screen_size_y()/2, config->get_screen_size_x()/3, config->get_screen_size_y()/12);
+#ifdef SF3500
+			reset_requested = menu_options.get_reset_requested();
+#endif
 			break;
 		}
 		case Menu_List_Epiphany::MENU_QUIT:
@@ -186,6 +192,16 @@ Sint32 Menu::go()
 	m_current_level = m_menu_list->get_selected_level();
 	
 	delete m_menu_list;
+
+#ifdef SF3500
+	if(reset_requested)
+	{
+		// Options > Reset Game: back to level 0 (volumes and season stay)
+		m_unsolved_level = 0;
+		m_current_level = 0;
+		Game::instance()->reset_progress();
+	}
+#endif
 
 	return return_action;
 
