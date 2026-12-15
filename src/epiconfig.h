@@ -53,13 +53,13 @@ private:
 
 public:
 
-	enum { THEME_COUNT = 4 };
+	enum { THEME_COUNT = 5 };
 	
 	Uint32 get_theme(){return m_theme;}
 	
 	void set_theme(Uint32 theme){m_theme = (theme < THEME_COUNT) ? theme : 0;}
 	
-	// "spring", "summer", ...: the folder name under data/themes; "Spring", ... for display
+	// "classic", "spring", ...: the folder name under data/themes; "Classic", "Spring", ... for display
 	static const char* theme_dir(Uint32 theme);
 	
 	static const char* theme_title(Uint32 theme);

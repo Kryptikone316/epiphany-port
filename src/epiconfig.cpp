@@ -391,12 +391,12 @@ Epiconfig* Epiconfig::instance()
 
 const char* Epiconfig::theme_dir(Uint32 theme)
 {
-	static const char* const dirs[THEME_COUNT] = { "spring", "summer", "autumn", "winter" };
+	static const char* const dirs[THEME_COUNT] = { "classic", "spring", "summer", "autumn", "winter" };
 	return dirs[theme < THEME_COUNT ? theme : 0];
 }
 
 const char* Epiconfig::theme_title(Uint32 theme)
 {
-	static const char* const titles[THEME_COUNT] = { "Spring", "Summer", "Autumn", "Winter" };
+	static const char* const titles[THEME_COUNT] = { "Classic", "Spring", "Summer", "Autumn", "Winter" };
 	return titles[theme < THEME_COUNT ? theme : 0];
 }

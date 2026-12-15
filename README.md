@@ -4,14 +4,14 @@
 Boulder Dash style game: dig through the earth, collect the gems, dodge falling boulders and bombs, and reach
 the exit before time runs out. 23 levels, coloured doors and keys. GPL-2.0-or-later.
 
-Options > Season switches the look between Spring (the original), Summer, Autumn and Winter (`SEASONS.md`).
+Options > Season switches the look between Classic (the original), Spring, Summer, Autumn and Winter (`SEASONS.md`).
 
 This is a port to the SF3500 (MIPS32r2, SDL 1.2, no SDL audio device). See `NOTICE.md` for what changed and
 `PLAYING.txt` for the controls.
 
 - The first commit is the untouched upstream 0.7.0 release; the second is the port, so
   `git diff <first> <second>` shows every change. Port changes in the game sources are marked `#ifdef SF3500`.
-- `tools/make_seasons.py` regenerates `data/themes/` (the three extra seasons) from the original bitmaps.
+- `tools/make_seasons.py` regenerates `data/themes/` (the four seasons; Classic is the original) from the original bitmaps.
 - `sf3500/` holds the device glue (display, gamepad, software mixer; `sf3500_glue.cpp` is new, the rest is shared
   with the other SF3500 ports) and a stand-in `SDL/SDL_mixer.h`.
 
